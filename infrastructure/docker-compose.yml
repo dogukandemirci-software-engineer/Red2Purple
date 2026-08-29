@@ -1,0 +1,23 @@
+services:
+  rag-app:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    container_name: red2purple-rag
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      RAG_HOST: 0.0.0.0
+      RAG_PORT: 8000
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - lab_net
+
+networks:
+  lab_net:
+    name: red2purple_lab_net
+    internal: true

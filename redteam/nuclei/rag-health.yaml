@@ -1,0 +1,17 @@
+id: red2purple-rag-health
+info:
+  name: Red2Purple RAG Lab Health Check
+  author: red2purple
+  severity: info
+  description: Confirms the intentionally exposed local training endpoint is reachable.
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/health"
+    matchers:
+      - type: word
+        part: body
+        words:
+          - '"status":"ok"'
+          - '"mode":"lab-only"'
+        condition: and

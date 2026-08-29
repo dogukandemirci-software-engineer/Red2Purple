@@ -1,0 +1,17 @@
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <EventFiltering>
+    <ProcessCreate onmatch="include">
+      <Image condition="end with">\nmap.exe</Image>
+      <Image condition="end with">\nuclei.exe</Image>
+      <Image condition="end with">\setspn.exe</Image>
+      <Image condition="end with">\powershell.exe</Image>
+      <CommandLine condition="contains any">-enc;kerberoast;asreproast;dcsync;beacon</CommandLine>
+    </ProcessCreate>
+    <NetworkConnect onmatch="include">
+      <Image condition="end with">\powershell.exe</Image>
+      <Image condition="end with">\nmap.exe</Image>
+      <Image condition="end with">\nuclei.exe</Image>
+    </NetworkConnect>
+  </EventFiltering>
+</Sysmon>

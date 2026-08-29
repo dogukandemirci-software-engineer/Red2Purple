@@ -1,0 +1,70 @@
+title: Red2Purple AD And C2 Lab Detection
+id: 9f8d5d7a-9b3e-4a56-9c53-6c3cc5ad8b01
+status: experimental
+description: Detects process and network indicators used by the authorized Red2Purple training lab.
+author: Manus AI
+date: 2026-08-30
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_ad_tools:
+    Image|endswith:
+      - '\setspn.exe'
+      - '\Rubeus.exe'
+      - '\mimikatz.exe'
+    CommandLine|contains:
+      - 'kerberoast'
+      - 'asreproast'
+      - 'dcsync'
+  selection_c2_tools:
+    CommandLine|contains:
+      - 'sliver'
+      - 'havoc'
+      - 'beacon'
+  selection_network:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\rundll32.exe'
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+      - '-enc'
+  condition: selection_ad_tools or selection_c2_tools or selection_network
+falsepositives:
+  - Authorized penetration testing tools used by the lab operator
+level: high
+tags:
+  - attack.credential-access
+  - attack.command-and-control
+  - attack.t1558.003
+  - attack.t1071.001
+
+---
+title: Red2Purple Recon Scan Detection
+id: 3cc8948b-8d77-46b0-ae04-2a0fdf7ef4b5
+status: experimental
+description: Detects common scan command lines when telemetry is collected on a lab host.
+author: Manus AI
+date: 2026-08-30
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith:
+      - '\nmap.exe'
+      - '\nuclei.exe'
+    CommandLine|contains:
+      - '-sV'
+      - '-sC'
+      - '-p-'
+      - '-t '
+      - ' -u '
+  condition: selection
+falsepositives:
+  - Authorized asset inventory
+level: medium
+tags:
+  - attack.discovery
+  - attack.t1046
